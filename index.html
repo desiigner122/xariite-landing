@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xariite — Sa xarit ngir suqali sa liggéey</title>
+<meta name="description" content="Xariite aide les femmes commerçantes du Sénégal à accéder au crédit, en wolof, en moins de 24h, sans paperasse. Ton amie pour faire grandir ton activité.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF3E7;
+    --paper-2:#F5E9D6;
+    --ink:#1A1A2E;
+    --ink-soft:#3a3a52;
+    --pink:#FF4D8D;
+    --pink-deep:#E0356F;
+    --purple:#6B3FA0;
+    --gold:#D4A574;
+    --cream-card:#FFFCF7;
+    --display:'Fraunces',Georgia,serif;
+    --body:'Hanken Grotesk',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- NAV ---------- */
+  nav{position:sticky;top:0;z-index:100;background:rgba(251,243,231,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(26,26,46,.08)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:-.01em}
+  .logo{width:38px;height:38px;flex:none}
+  .nav-links{display:flex;align-items:center;gap:32px;font-weight:500;font-size:.95rem}
+  .nav-links a{opacity:.7;transition:opacity .2s}
+  .nav-links a:hover{opacity:1}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--body);font-weight:600;font-size:.95rem;padding:13px 24px;border-radius:100px;border:none;cursor:pointer;transition:transform .15s,box-shadow .2s}
+  .btn-pink{background:var(--pink);color:#fff;box-shadow:0 6px 22px -8px rgba(255,77,141,.8)}
+  .btn-pink:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(255,77,141,.9)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(26,26,46,.18)}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .nav-toggle{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:80px 0 60px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-bottom:26px}
+  .eyebrow::before{content:"";width:30px;height:2px;background:var(--purple)}
+  h1{font-family:var(--display);font-weight:500;font-size:clamp(2.7rem,6.2vw,5rem);line-height:1.02;letter-spacing:-.02em;max-width:14ch}
+  h1 .mark{position:relative;white-space:nowrap}
+  h1 .mark::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.1em;height:.32em;background:var(--pink);opacity:.32;z-index:-1;border-radius:3px}
+  h1 em{font-style:italic;color:var(--pink-deep)}
+  .lede{font-size:1.22rem;max-width:46ch;margin:28px 0 6px;color:var(--ink-soft)}
+  .slogan-wo{font-family:var(--display);font-style:italic;font-size:1.18rem;color:var(--purple);margin-top:30px}
+  .slogan-fr{font-size:.95rem;color:var(--ink-soft);opacity:.8}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  .hero-note{font-size:.85rem;color:var(--ink-soft);opacity:.7;margin-top:18px;display:flex;align-items:center;gap:7px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{border-top:1px solid rgba(26,26,46,.1);border-bottom:1px solid rgba(26,26,46,.1);padding:18px 0;overflow:hidden;background:var(--paper-2);margin-top:64px}
+  .marquee-track{display:flex;gap:0;white-space:nowrap;animation:scroll 32s linear infinite;width:max-content}
+  .marquee span{font-family:var(--display);font-size:1.5rem;font-weight:500;padding:0 28px;display:inline-flex;align-items:center;gap:28px;color:var(--ink)}
+  .marquee span::after{content:"✦";color:var(--pink);font-size:.9rem}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:96px 0}
+  .tag{font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pink-deep);margin-bottom:18px}
+  h2{font-family:var(--display);font-weight:500;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08;letter-spacing:-.02em;max-width:18ch}
+  .section-lede{font-size:1.12rem;max-width:52ch;margin-top:22px;color:var(--ink-soft)}
+
+  /* ---------- FATOU STORY ---------- */
+  .story{background:var(--ink);color:var(--paper);border-radius:34px;padding:clamp(36px,5vw,72px);position:relative;overflow:hidden}
+  .story::before{content:"";position:absolute;top:-80px;right:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,77,141,.35),transparent 70%)}
+  .story .tag{color:var(--pink)}
+  .story h2{color:var(--paper)}
+  .story p{font-size:1.15rem;max-width:60ch;margin-top:22px;color:rgba(251,243,231,.82)}
+  .story p strong{color:#fff;font-weight:600}
+  .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:42px}
+  .opt{background:rgba(251,243,231,.06);border:1px solid rgba(251,243,231,.14);border-radius:18px;padding:22px}
+  .opt .ic{font-size:1.5rem;display:block;margin-bottom:10px}
+  .opt h4{font-family:var(--body);font-size:1.02rem;font-weight:600;color:#fff;margin-bottom:6px}
+  .opt p{font-size:.92rem;margin-top:0;color:rgba(251,243,231,.65)}
+  .verdict{font-family:var(--display);font-style:italic;font-size:clamp(1.4rem,3vw,2rem);line-height:1.3;margin-top:46px;color:#fff;max-width:24ch}
+  .verdict b{color:var(--pink);font-weight:600;font-style:normal}
+
+  /* ---------- BIG STAT ---------- */
+  .stat{text-align:center}
+  .bignum{font-family:var(--display);font-weight:500;font-size:clamp(5rem,18vw,13rem);line-height:.9;letter-spacing:-.04em;color:var(--pink);position:relative;display:inline-block}
+  .stat p{font-size:1.3rem;max-width:30ch;margin:18px auto 0;color:var(--ink)}
+  .stat .sub{font-size:.95rem;color:var(--ink-soft);opacity:.7;margin-top:10px}
+
+  /* ---------- STEPS ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:56px}
+  .step{position:relative;padding-top:28px}
+  .step .n{font-family:var(--display);font-size:2.4rem;font-weight:600;color:var(--pink);line-height:1}
+  .step h3{font-family:var(--body);font-size:1.2rem;font-weight:600;margin:14px 0 8px}
+  .step p{color:var(--ink-soft);font-size:.98rem}
+  .step::before{content:"";position:absolute;top:0;left:0;width:46px;height:3px;background:var(--gold);border-radius:3px}
+
+  /* ---------- DIFFERENCIATEURS ---------- */
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:54px}
+  .feat{background:var(--cream-card);border:1px solid rgba(26,26,46,.08);border-radius:22px;padding:30px;transition:transform .25s,box-shadow .25s}
+  .feat:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(26,26,46,.4)}
+  .feat .ic{width:48px;height:48px;border-radius:14px;background:rgba(255,77,141,.12);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:18px}
+  .feat h3{font-family:var(--body);font-size:1.14rem;font-weight:600;margin-bottom:8px}
+  .feat p{color:var(--ink-soft);font-size:.97rem}
+
+  /* ---------- MODELE ---------- */
+  .model{background:var(--paper-2);border-radius:34px;padding:clamp(36px,5vw,68px)}
+  .model-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:14px;margin-top:46px}
+  .node{background:var(--cream-card);border:1px solid rgba(26,26,46,.1);border-radius:20px;padding:26px;text-align:center}
+  .node .role{font-family:var(--display);font-weight:600;font-size:1.25rem;margin-bottom:8px}
+  .node.x .role{color:var(--pink-deep)}
+  .node.s .role{color:var(--purple)}
+  .node.f .role{color:var(--ink)}
+  .node p{font-size:.9rem;color:var(--ink-soft)}
+  .arr{font-size:1.6rem;color:var(--gold);text-align:center}
+  .model-note{margin-top:36px;font-size:1.02rem;color:var(--ink-soft);max-width:60ch}
+  .model-note b{color:var(--ink)}
+
+  /* ---------- TRACTION ---------- */
+  .trac{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:50px}
+  .trac .c{text-align:center;padding:26px 14px;border-radius:20px;background:var(--cream-card);border:1px solid rgba(26,26,46,.08)}
+  .trac .v{font-family:var(--display);font-size:2.6rem;font-weight:600;color:var(--pink);line-height:1}
+  .trac .l{font-size:.92rem;color:var(--ink-soft);margin-top:8px}
+
+  /* ---------- CTA ---------- */
+  .cta{background:var(--ink);color:var(--paper);border-radius:34px;padding:clamp(40px,6vw,88px);text-align:center;position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;bottom:-120px;left:50%;transform:translateX(-50%);width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(255,77,141,.28),transparent 68%)}
+  .cta h2{color:#fff;margin:0 auto;position:relative}
+  .cta p{font-size:1.15rem;color:rgba(251,243,231,.78);max-width:48ch;margin:22px auto 0;position:relative}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:40px;position:relative}
+  .cta .audiences{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;margin-top:46px;position:relative}
+  .aud{font-size:.92rem;color:rgba(251,243,231,.6);display:flex;align-items:center;gap:8px}
+  .aud b{color:var(--pink);font-weight:600}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:60px 0 50px}
+  .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:flex-start}
+  .foot-brand{font-family:var(--display);font-weight:600;font-size:1.4rem;display:flex;align-items:center;gap:12px}
+  .foot-slogan{font-family:var(--display);font-style:italic;color:var(--purple);margin-top:10px}
+  .foot-contact{font-size:.95rem;color:var(--ink-soft);line-height:1.9}
+  .foot-contact a:hover{color:var(--pink-deep)}
+  .foot-bottom{margin-top:46px;padding-top:24px;border-top:1px solid rgba(26,26,46,.1);font-size:.82rem;color:var(--ink-soft);opacity:.7;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  .disclaimer{background:rgba(212,165,116,.16);border:1px solid rgba(212,165,116,.5);border-radius:14px;padding:14px 18px;font-size:.86rem;color:var(--ink-soft);margin-top:30px;max-width:60ch}
+
+  @media(max-width:860px){
+    .nav-links{display:none}
+    .nav-toggle{display:block}
+    .model-flow{grid-template-columns:1fr;gap:10px}
+    .arr{transform:rotate(90deg)}
+    section{padding:70px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#">
+      <svg class="logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Xariite">
+        <rect width="100" height="100" rx="26" fill="#FF4D8D"/>
+        <path d="M30 30 L70 70 M70 30 L30 70" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+        <path d="M50 44 c-5 -8 -18 -3 -14 6 c2 6 14 13 14 13 c0 0 12 -7 14 -13 c4 -9 -9 -14 -14 -6 z" fill="#FF4D8D" stroke="#FF4D8D" stroke-width="1"/>
+      </svg>
+      Xariite
+    </a>
+    <div class="nav-links">
+      <a href="#probleme">Le problème</a>
+      <a href="#solution">Comment ça marche</a>
+      <a href="#modele">Le modèle</a>
+      <a href="#projet">Le projet</a>
+    </div>
+    <a href="#tester" class="btn btn-pink">Tester l'app</a>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow reveal">Fintech sociale · Dakar, Sénégal</div>
+    <h1 class="reveal">L'amie qui finance les <span class="mark">commerçantes</span> du Sénégal.</h1>
+    <p class="lede reveal">250 000 femmes font vivre les marchés de Dakar. Le crédit formel les ignore. Xariite leur ouvre la porte — <em>en wolof, en moins de 24h, sans paperasse.</em></p>
+    <div class="slogan-wo reveal">« Sa xarit ngir suqali sa liggéey »</div>
+    <div class="slogan-fr reveal">Ton amie pour faire grandir ton activité.</div>
+    <div class="hero-cta reveal">
+      <a href="#tester" class="btn btn-pink">Tester l'application <span aria-hidden="true">→</span></a>
+      <a href="#probleme" class="btn btn-ghost">Découvrir l'histoire</a>
+    </div>
+    <div class="hero-note reveal"><span class="dot"></span> Prototype en phase de test — aucune opération financière réelle.</div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Sandaga</span><span>Tilène</span><span>HLM</span><span>Castors</span><span>Pikine</span><span>Colobane</span><span>Thiaroye</span>
+    <span>Sandaga</span><span>Tilène</span><span>HLM</span><span>Castors</span><span>Pikine</span><span>Colobane</span><span>Thiaroye</span>
+  </div>
+</div>
+
+<section id="probleme">
+  <div class="wrap">
+    <div class="story reveal">
+      <div class="tag">Une histoire vraie</div>
+      <h2>Lundi, 6h30. Fatou ouvre son stand.</h2>
+      <p>42 ans, vendeuse de bazin à Sandaga depuis 12 ans. Ses trois enfants vont à l'école grâce à ce commerce. Aujourd'hui, son fournisseur attend <strong>800 000 FCFA</strong> pour livrer le stock du Tabaski. Elle a <strong>350 000</strong> sur son Wave. Il lui manque <strong>450 000</strong>.</p>
+      <p>Elle a quatre options. Aucune ne marche pour elle.</p>
+      <div class="options">
+        <div class="opt"><span class="ic">🏦</span><h4>La banque</h4><p>« Bulletin de salaire ? NINEA ? » Repartie sans rendez-vous.</p></div>
+        <div class="opt"><span class="ic">🏢</span><h4>Le SFD du quartier</h4><p>Deux semaines de paperasse, 27% de taux, regard de haut.</p></div>
+        <div class="opt"><span class="ic">⚠️</span><h4>L'usurier</h4><p>50% en deux semaines. Il sait où vit sa famille.</p></div>
+        <div class="opt"><span class="ic">🤝</span><h4>Sa tontine</h4><p>Son tour est dans trois mois. Trop tard.</p></div>
+      </div>
+      <p class="verdict">Cette année, <b>Fatou ne fera pas le Tabaski.</b> Elle perdra le client. Son commerce stagnera.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stat reveal">
+  <div class="wrap">
+    <div class="bignum">250 000</div>
+    <p>femmes commerçantes vivent cette histoire chaque mois au Sénégal.</p>
+    <p class="sub">Un besoin de fonds de roulement estimé à des centaines de milliards de FCFA — largement non servi.</p>
+  </div>
+</section>
+
+<section id="solution">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="tag">Comment ça marche</div>
+      <h2>Un prêt en quatre étapes, depuis ton téléphone.</h2>
+      <p class="section-lede">Pas de dossier, pas de garantie physique, pas d'humiliation. Xariite évalue ton activité à partir de ton usage mobile money et te connecte à un partenaire agréé.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h3>Inscription</h3><p>Prénom, numéro Wave. Trois minutes, sans paperasse.</p></div>
+      <div class="step reveal"><div class="n">02</div><h3>Évaluation</h3><p>Type de commerce, ancienneté, volumes mobile money. Jamais les contreparties.</p></div>
+      <div class="step reveal"><div class="n">03</div><h3>Score Xariite</h3><p>Un score sur 100, instantané, qui parle ta langue.</p></div>
+      <div class="step reveal"><div class="n">04</div><h3>Décaissement</h3><p>Virement direct sur Wave, en moins de 24h.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pourquoi">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="tag">Pourquoi c'est différent</div>
+      <h2>Pensée pour Fatou, pas contre elle.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><div class="ic">🇸🇳</div><h3>En wolof, vraiment</h3><p>La langue de Fatou, pas un wolof bricolé. Tout le parcours, du premier écran au remboursement.</p></div>
+      <div class="feat reveal"><div class="ic">💜</div><h3>Le ton d'une amie</h3><p>Zéro menace, zéro humiliation. En cas de retard : payer, décaler, ou parler à une conseillère.</p></div>
+      <div class="feat reveal"><div class="ic">📱</div><h3>Scoring mobile money</h3><p>Ton activité Wave et Orange Money raconte ton sérieux. Pas besoin de bulletin de salaire.</p></div>
+      <div class="feat reveal"><div class="ic">⚡</div><h3>Moins de 24h</h3><p>Quand le fournisseur attend, deux semaines de dossier, c'est le client perdu.</p></div>
+      <div class="feat reveal"><div class="ic">🏆</div><h3>Des paliers qui récompensent</h3><p>Bronze à Diamant. Plus tu rembourses bien, plus tu accèdes. La confiance se construit.</p></div>
+      <div class="feat reveal"><div class="ic">🤝</div><h3>Un réseau de caution</h3><p>Tes garantes te soutiennent et font monter ton score. La solidarité, pas la pression.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="modele">
+  <div class="wrap">
+    <div class="model reveal">
+      <div class="tag">Le modèle</div>
+      <h2>Xariite n'est pas un prêteur. C'est le pont.</h2>
+      <p class="section-lede">Nous apportons la technologie et la relation. Le partenaire SFD, agréé par la BCEAO, porte le crédit. Chacun son métier.</p>
+      <div class="model-flow">
+        <div class="node f"><div class="role">La commerçante</div><p>S'inscrit, est évaluée, reçoit son prêt sur Wave.</p></div>
+        <div class="arr" aria-hidden="true">→</div>
+        <div class="node x"><div class="role">Xariite</div><p>Acquisition, scoring, expérience. La technologie.</p></div>
+        <div class="arr" aria-hidden="true">→</div>
+        <div class="node s"><div class="role">SFD partenaire</div><p>Licence BCEAO, capital, décaissement. Porte le risque.</p></div>
+      </div>
+      <p class="model-note">Ce positionnement d'<b>intermédiaire technologique</b> — à la manière de Tala, Branch ou JUMO à l'international — ne requiert aucune licence côté Xariite au démarrage. Xariite se rémunère par une commission sur les prêts débloqués et une redevance logicielle auprès des SFD.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projet">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="tag">Le projet aujourd'hui</div>
+      <h2>Un prototype réel, déjà entre les mains.</h2>
+      <p class="section-lede">Construit ces dernières semaines, Xariite tourne sur Android et iPhone. Nous validons l'expérience avant tout déploiement réel.</p>
+    </div>
+    <div class="trac">
+      <div class="c reveal"><div class="v">28+</div><div class="l">écrans, parcours complet</div></div>
+      <div class="c reveal"><div class="v">2</div><div class="l">langues — wolof &amp; français</div></div>
+      <div class="c reveal"><div class="v">iOS</div><div class="l">&amp; Android</div></div>
+      <div class="c reveal"><div class="v">&lt;24h</div><div class="l">du score au décaissement</div></div>
+    </div>
+    <div class="disclaimer reveal">⚠️ Xariite est actuellement un prototype d'apprentissage. Aucune opération financière réelle n'est en cours, et aucune donnée personnelle réelle n'est collectée à ce stade.</div>
+  </div>
+</section>
+
+<section id="tester">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Envie de voir Xariite de tes propres yeux ?</h2>
+      <p>Teste l'application, ou parlons-en si tu travailles dans la microfinance, l'investissement à impact, ou l'écosystème fintech ouest-africain.</p>
+      <div class="cta-row">
+        <a href="#" class="btn btn-pink">Télécharger l'app (Android) <span aria-hidden="true">→</span></a>
+        <a href="mailto:palaye122@gmail.com" class="btn btn-ghost" style="color:#fff;border-color:rgba(251,243,231,.3)">Nous écrire</a>
+      </div>
+      <div class="audiences">
+        <span class="aud"><b>•</b> SFD &amp; microfinance</span>
+        <span class="aud"><b>•</b> Investisseurs à impact</span>
+        <span class="aud"><b>•</b> Partenaires &amp; mentors</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <div class="foot-brand">
+          <svg class="logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100" height="100" rx="26" fill="#FF4D8D"/>
+            <path d="M30 30 L70 70 M70 30 L30 70" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+            <path d="M50 44 c-5 -8 -18 -3 -14 6 c2 6 14 13 14 13 c0 0 12 -7 14 -13 c4 -9 -9 -14 -14 -6 z" fill="#FF4D8D"/>
+          </svg>
+          Xariite
+        </div>
+        <div class="foot-slogan">Sa xarit ngir suqali sa liggéey</div>
+      </div>
+      <div class="foot-contact">
+        <strong>Abdoulaye « Palaye » Diémé</strong><br>
+        Fondateur<br>
+        <a href="mailto:palaye122@gmail.com">palaye122@gmail.com</a><br>
+        Dakar, Sénégal 🇸🇳
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Xariite. Tous droits réservés.</span>
+      <span>Fait avec 💜 à Dakar.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i,4)*70)+'ms';obs.observe(el)});
+  document.querySelector('.nav-toggle').addEventListener('click',()=>{
+    const l=document.querySelector('.nav-links');
+    const open=l.style.display==='flex';
+    l.style.display=open?'none':'flex';
+    if(!open){l.style.position='absolute';l.style.flexDirection='column';l.style.top='74px';l.style.right='28px';l.style.background='var(--paper)';l.style.padding='20px 26px';l.style.borderRadius='16px';l.style.boxShadow='0 20px 50px -20px rgba(0,0,0,.3)';l.style.gap='18px'}
+  });
+</script>
+</body>
+</html>
